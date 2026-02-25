@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>App de Contador</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(160deg, #6c63ff 0%, #4a47a3 100%);
+      }
+
+      .card {
+        width: min(90vw, 360px);
+        padding: 2rem;
+        border-radius: 16px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      h1 {
+        margin-top: 0;
+      }
+
+      .value {
+        font-size: 4rem;
+        margin: 1rem 0;
+        font-weight: 700;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: center;
+        gap: 0.75rem;
+      }
+
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 0.65rem 1rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+      }
+
+      #decrease {
+        background: #ff6b6b;
+        color: white;
+      }
+
+      #reset {
+        background: #ffd166;
+        color: #222;
+      }
+
+      #increase {
+        background: #06d6a0;
+        color: #222;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Contador</h1>
+      <p id="count" class="value">0</p>
+      <div class="actions">
+        <button id="decrease" type="button">-1</button>
+        <button id="reset" type="button">Reset</button>
+        <button id="increase" type="button">+1</button>
+      </div>
+    </main>
+
+    <script>
+      const countEl = document.getElementById('count');
+      const decreaseBtn = document.getElementById('decrease');
+      const resetBtn = document.getElementById('reset');
+      const increaseBtn = document.getElementById('increase');
+
+      let count = 0;
+
+      const render = () => {
+        countEl.textContent = count;
+      };
+
+      decreaseBtn.addEventListener('click', () => {
+        count -= 1;
+        render();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        count = 0;
+        render();
+      });
+
+      increaseBtn.addEventListener('click', () => {
+        count += 1;
+        render();
+      });
+    </script>
+  </body>
+</html>
